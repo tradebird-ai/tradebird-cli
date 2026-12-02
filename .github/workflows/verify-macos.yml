@@ -1,0 +1,27 @@
+name: Verify the macOS installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: CLI release version without the v prefix
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.26.2'
+      - name: Build archives and install on macOS
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 scripts/build-release.py --version "$VERSION"
+          sh scripts/test-install.sh dist "$VERSION"
