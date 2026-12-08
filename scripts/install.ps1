@@ -4,11 +4,25 @@
     if ($env:OS -ne 'Windows_NT') {
         throw 'Use install.sh on macOS and Linux.'
     }
-    $architecture = switch ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture) {
-        X64 { 'amd64' }
-        Arm64 { 'arm64' }
-        default { throw 'This CPU architecture has no Tradebird CLI release.' }
+    # WOW64 supplies the native architecture when PowerShell runs under emulation.
+    $windowsArchitecture = $env:PROCESSOR_ARCHITEW6432
+    if (!$windowsArchitecture) {
+        $windowsArchitecture = $env:PROCESSOR_ARCHITECTURE
     }
+    if ($windowsArchitecture -notin @('AMD64', 'ARM64')) {
+        $runtimeArchitecture = 'unknown'
+        if ('System.Runtime.InteropServices.RuntimeInformation' -as [type]) {
+            $runtimeArchitecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
+        }
+        $windowsArchitecture = switch ($runtimeArchitecture) {
+            X64 { 'AMD64' }
+            Arm64 { 'ARM64' }
+            default {
+                throw "Tradebird CLI requires x64 or Arm64 Windows. Detected Windows architecture '$windowsArchitecture' and .NET architecture '$runtimeArchitecture'."
+            }
+        }
+    }
+    $architecture = $windowsArchitecture.ToLowerInvariant()
 
     $repository = 'https://github.com/tradebird-ai/tradebird-cli/releases'
     $versionPattern = '[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?'

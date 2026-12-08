@@ -1,4 +1,4 @@
-Third-party notices for the Tradebird CLI 0.1.0 release binaries.
+Third-party notices for the Tradebird CLI 0.1.1 release binaries.
 The notices cover the union of dependencies across supported platforms.
 
 Go toolchain and standard library (go1.26.2)
