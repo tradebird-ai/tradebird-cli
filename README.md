@@ -61,16 +61,16 @@ explicit directory, and set `TRADEBIRD_NO_MODIFY_PATH=1` to leave PATH settings
 alone. The installer prints the executable’s path.
 
 ```sh
-curl -fsSL https://github.com/tradebird-ai/tradebird-cli/releases/download/v0.1.0/install.sh |
-  env TRADEBIRD_VERSION=0.1.0 TRADEBIRD_INSTALL_DIR="$PWD/bin" TRADEBIRD_NO_MODIFY_PATH=1 sh
+curl -fsSL https://github.com/tradebird-ai/tradebird-cli/releases/download/v0.1.1/install.sh |
+  env TRADEBIRD_VERSION=0.1.1 TRADEBIRD_INSTALL_DIR="$PWD/bin" TRADEBIRD_NO_MODIFY_PATH=1 sh
 ./bin/tradebird --version
 ```
 
 ```powershell
-$env:TRADEBIRD_VERSION = '0.1.0'
+$env:TRADEBIRD_VERSION = '0.1.1'
 $env:TRADEBIRD_INSTALL_DIR = Join-Path $PWD 'bin'
 $env:TRADEBIRD_NO_MODIFY_PATH = '1'
-irm https://github.com/tradebird-ai/tradebird-cli/releases/download/v0.1.0/install.ps1 | iex
+irm https://github.com/tradebird-ai/tradebird-cli/releases/download/v0.1.1/install.ps1 | iex
 .\bin\tradebird.exe --version
 ```
 
